@@ -1,29 +1,30 @@
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import AppIntroSlider from 'react-native-app-intro-slider';
-import LottieView from 'lottie-react-native';
-import { useRouter } from 'expo-router';
-import { useFonts, Neonderthaw_400Regular } from '@expo-google-fonts/neonderthaw';
+import {
+  Neonderthaw_400Regular,
+  useFonts,
+} from "@expo-google-fonts/neonderthaw";
+import { useRouter } from "expo-router";
+import LottieView from "lottie-react-native";
+import React from "react";
+import { Dimensions, StyleSheet, Text, View } from "react-native";
+import AppIntroSlider from "react-native-app-intro-slider";
 import { AnimatedMeshGradient } from "../src/components/animations/mesh/index";
 import { IMeshGradientColor } from "../src/components/animations/mesh/types";
-import { Dimensions } from 'react-native';
 
 
-
-const { width, height } = Dimensions.get('window');
+const { width, height } = Dimensions.get("window");
 const slides = [
   {
-    key: '1',
-    appName: ' Bem-vindo ao ',
-    title: ' Uply ',
-    text: 'Organize seu dia sem esforço!',
-    animation: require('../src/assets/animations/Hexagon Website Spinner.json')
+    key: "1",
+    appName: " Bem-vindo ao ",
+    title: " Uply ",
+    text: "Organize seu dia sem esforço!",
+    animation: require("../src/assets/animations/Hexagon Website Spinner.json"),
   },
   {
-    key: '2',
-    text1: 'Seu app de tarefas!',
-    text2: 'Visualize seu progresso diariamente!',
-    animation: require('../src/assets/animations/Book loading.json'),
+    key: "2",
+    text1: "Seu app de tarefas!",
+    text2: "Visualize seu progresso diariamente!",
+    animation: require("../src/assets/animations/Book loading.json"),
   },
 ];
 
@@ -32,7 +33,7 @@ export default function Onboarding() {
   const renderNextButton = () => {
     return (
       <View style={{ marginTop: 12 }}>
-        <Text style={{ color: '#ffffff', fontWeight: 'bold', fontSize: 18 }}>
+        <Text style={{ color: "#ffffff", fontWeight: "bold", fontSize: 18 }}>
           Próximo
         </Text>
       </View>
@@ -42,7 +43,7 @@ export default function Onboarding() {
   const renderDoneButton = () => {
     return (
       <View style={{ marginTop: 12 }}>
-        <Text style={{ color: '#ffffff', fontWeight: 'bold', fontSize: 18 }}>
+        <Text style={{ color: "#ffffff", fontWeight: "bold", fontSize: 18 }}>
           Começar
         </Text>
       </View>
@@ -50,14 +51,9 @@ export default function Onboarding() {
   };
 
   const [fontsLoaded] = useFonts({
-    Neonderthaw_400Regular
-
-
+    Neonderthaw_400Regular,
   });
 
-
-
-  // converte o rgb pra hexadecimal
   const hexToRgb = (hex: string) => {
     const r = Math.pow(parseInt(hex.slice(1, 3), 16) / 255, 2.2);
     const g = Math.pow(parseInt(hex.slice(3, 5), 16) / 255, 2.2);
@@ -66,24 +62,20 @@ export default function Onboarding() {
   };
 
   const colors: IMeshGradientColor[] = [
-    hexToRgb('#2E2A3D'),
-    hexToRgb('#1C1926'),
-    hexToRgb('#4A4458'),
-    hexToRgb('#14121A'),
-    hexToRgb('#3D374A'),
-    hexToRgb('#0A090F'),
+    hexToRgb("#2E2A3D"),
+    hexToRgb("#1C1926"),
+    hexToRgb("#4A4458"),
+    hexToRgb("#14121A"),
+    hexToRgb("#3D374A"),
+    hexToRgb("#0A090F"),
   ];
 
-
   function handleDone() {
-    router.replace('/auth/login');
+    router.replace("/auth/login");
   }
 
   const renderItem = ({ item }: any) => (
-
     <View style={styles.container}>
-
-
       <LottieView
         source={item.animation}
         autoPlay
@@ -91,7 +83,6 @@ export default function Onboarding() {
         style={styles.animation}
         speed={1.5}
       />
-
 
       <Text style={styles.title}>{item.title}</Text>
       <Text style={styles.text}>{item.text}</Text>
@@ -101,9 +92,7 @@ export default function Onboarding() {
   );
 
   return (
-
     <View style={{ flex: 1 }}>
-      {/*Fundo*/}
       <AnimatedMeshGradient
         colors={colors}
         width={width}
@@ -111,10 +100,10 @@ export default function Onboarding() {
         animated={true}
         speed={2}
         performance={{
-          fpsLock: 60
+          fpsLock: 60,
         }}
         style={{
-          position: 'absolute',
+          position: "absolute",
           top: 0,
           left: 0,
           right: 0,
@@ -123,13 +112,12 @@ export default function Onboarding() {
         }}
       />
 
-      {/* Slider por cima */}
       <AppIntroSlider
         renderItem={renderItem}
         data={slides}
         onDone={handleDone}
-        activeDotStyle={{ backgroundColor: '#ffffff', width: 30 }}
-        dotStyle={{ backgroundColor: 'rgb(255, 255, 255)' }}
+        activeDotStyle={{ backgroundColor: "#ffffff", width: 30 }}
+        dotStyle={{ backgroundColor: "rgb(255, 255, 255)" }}
         renderNextButton={renderNextButton}
         renderDoneButton={renderDoneButton}
       />
@@ -141,16 +129,16 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     //backgroundColor: '#f3f3f3',
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: 40,
   },
 
   slide: {
     flex: 1,
-    backgroundColor: 'transparent',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "transparent",
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   animation: {
@@ -160,38 +148,37 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 48,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
+    fontWeight: "bold",
+    color: "#FFFFFF",
     letterSpacing: -1,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: -20,
-    flexDirection: 'row',
+    flexDirection: "row",
   },
 
   text: {
     fontSize: 16,
-    color: '#ffffff',
-    textAlign: 'center',
+    color: "#ffffff",
+    textAlign: "center",
     padding: 10,
-    fontWeight: 'bold',
-    fontStyle: 'italic'
+    fontWeight: "bold",
+    fontStyle: "italic",
   },
 
   text1: {
     fontSize: 16,
-    color: '#e2e2e2',
-    textAlign: 'center',
+    color: "#e2e2e2",
+    textAlign: "center",
     padding: 10,
-    fontWeight: 'bold',
-    fontStyle: 'italic'
+    fontWeight: "bold",
+    fontStyle: "italic",
   },
 
   text2: {
     fontSize: 16,
-    color: '#ffffff',
-    textAlign: 'center',
-    fontWeight: 'bold',
-    fontStyle: 'italic'
+    color: "#ffffff",
+    textAlign: "center",
+    fontWeight: "bold",
+    fontStyle: "italic",
   },
-
 });

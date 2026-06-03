@@ -4,10 +4,9 @@ import { router } from 'expo-router';
 import { StatusBar } from "expo-status-bar";
 import LottieView from "lottie-react-native";
 import React, { useState } from "react";
-import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 import { styles } from "../../src/constants/styles/register/styles";
 
-// Firebase e Componentes
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { PasswordInput } from "../../src/components/PasswordInput";
@@ -25,7 +24,6 @@ export default function Register() {
 
     const [isLoading, setIsLoading] = useState(false);
 
-    // Estados para o Modal de Feedback
     const [modalVisible, setModalVisible] = useState(false);
     const [modalConfig, setModalConfig] = useState({
         type: 'success' as 'success' | 'error',
@@ -89,7 +87,6 @@ export default function Register() {
                 photoURL: image || null
             });
 
-            // Configura modal
             setModalConfig({
                 type: 'success',
                 title: 'Conta criada!',
@@ -115,7 +112,7 @@ export default function Register() {
 
     const handleModalClose = () => {
         setModalVisible(false);
-        // redireciona ou fecha
+        
         if (modalConfig.type === 'success') {
             router.replace('/auth/login');
         }
@@ -124,83 +121,96 @@ export default function Register() {
     return (
         <View style={styles.Container}>
             <StatusBar style={"light"} />
+            
             <AnimatedMeshGradient
                 colors={colors}
                 animated speed={2}
                 style={styles.BackgroundGradient}
             />
 
-            <View style={styles.Content}>
-                <View style={styles.AvatarWrapper}>
-                    <TouchableOpacity style={styles.AvatarCircle}
-                        onPress={pickImage}
-                        activeOpacity={0.8}>
-                        {image ? (
-                            <Image source={{ uri: image }} style={styles.AvatarImage} resizeMode="cover" />
-                        ) : (
-                            <LottieView
-                                source={require("../../src/assets/animations/profile persons.json")}
-                                autoPlay loop style={styles.LottieInsideCircle}
+            {/* View que gerencia o comportamento do teclado */}
+            <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={{ flex: 1 }}
+            >
+                {/* ScrollView permite rolar o conteúdo caso a tela seja pequena ou o teclado esteja aberto */}
+                <ScrollView 
+                    contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }} 
+                    showsVerticalScrollIndicator={false}
+                >
+                    <View style={styles.Content}>
+                        <View style={styles.AvatarWrapper}>
+                            <TouchableOpacity style={styles.AvatarCircle}
+                                onPress={pickImage}
+                                activeOpacity={0.8}>
+                                {image ? (
+                                    <Image source={{ uri: image }} style={styles.AvatarImage} resizeMode="cover" />
+                                ) : (
+                                    <LottieView
+                                        source={require("../../src/assets/animations/profile persons.json")}
+                                        autoPlay loop style={styles.LottieInsideCircle}
+                                    />
+                                )}
+                            </TouchableOpacity>
+                            <TouchableOpacity style={styles.CameraBadge} onPress={pickImage}>
+                                <MaterialIcons name="photo-camera" size={16} color="#FFF" />
+                            </TouchableOpacity>
+                        </View>
+
+                        <Text style={styles.Title}>Crie sua conta!</Text>
+                        <Text style={styles.Subtitle}>Comece a organizar sua vida no UPLY.</Text>
+
+                        <View style={styles.Form}>
+                            <TextInput
+                                style={styles.Input}
+                                placeholder="Email"
+                                placeholderTextColor="#94A3B8"
+                                autoCapitalize="none"
+                                value={email}
+                                onChangeText={setEmail}
                             />
-                        )}
-                    </TouchableOpacity>
-                    <TouchableOpacity style={styles.CameraBadge} onPress={pickImage}>
-                        <MaterialIcons name="photo-camera" size={16} color="#FFF" />
-                    </TouchableOpacity>
-                </View>
 
-                <Text style={styles.Title}>Crie sua conta!</Text>
-                <Text style={styles.Subtitle}>Comece a organizar sua vida no UPLY.</Text>
+                            <TextInput
+                                style={styles.Input}
+                                placeholder="Usuário"
+                                placeholderTextColor="#94A3B8"
+                                maxLength={15}
+                                value={username}
+                                onChangeText={setUsername}
+                            />
 
-                <View style={styles.Form}>
-                    <TextInput
-                        style={styles.Input}
-                        placeholder="Email"
-                        placeholderTextColor="#94A3B8"
-                        autoCapitalize="none"
-                        value={email}
-                        onChangeText={setEmail}
-                    />
+                            <PasswordInput
+                                placeholder="Senha"
+                                value={password}
+                                onChangeText={setPassword}
+                            />
 
-                    <TextInput
-                        style={styles.Input}
-                        placeholder="Usuário"
-                        placeholderTextColor="#94A3B8"
-                        maxLength={15}
-                        value={username}
-                        onChangeText={setUsername}
-                    />
+                            <PasswordInput
+                                placeholder="Confirme sua senha"
+                                value={confirmPassword}
+                                onChangeText={setConfirmPassword}
+                            />
 
-                    <PasswordInput
-                        placeholder="Senha"
-                        value={password}
-                        onChangeText={setPassword}
-                    />
+                            <TouchableOpacity
+                                style={styles.Button}
+                                onPress={handleRegister}
+                                disabled={isLoading}
+                            >
+                                {isLoading ? <ActivityIndicator color="#000000" /> : <Text style={styles.ButtonText}>Cadastre-se</Text>}
+                            </TouchableOpacity>
 
-                    <PasswordInput
-                        placeholder="Confirme sua senha"
-                        value={confirmPassword}
-                        onChangeText={setConfirmPassword}
-                    />
-
-                    <TouchableOpacity
-                        style={styles.Button}
-                        onPress={handleRegister}
-                        disabled={isLoading}
-                    >
-                        {isLoading ? <ActivityIndicator color="#000000" /> : <Text style={styles.ButtonText}>Cadastre-se</Text>}
-                    </TouchableOpacity>
-
-                    <View style={{ alignItems: 'center', marginTop: 20 }}>
-                        <TouchableOpacity
-                            style={styles.SecondaryButton}
-                            onPress={() => router.push('/auth/login')}
-                        >
-                            <Text style={styles.SecondaryButtonText}>Já tem conta?</Text>
-                        </TouchableOpacity>
+                            <View style={{ alignItems: 'center', marginTop: 20 }}>
+                                <TouchableOpacity
+                                    style={styles.SecondaryButton}
+                                    onPress={() => router.push('/auth/login')}
+                                >
+                                    <Text style={styles.SecondaryButtonText}>Já tem conta?</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
                     </View>
-                </View>
-            </View>
+                </ScrollView>
+            </KeyboardAvoidingView>
 
             <FeedbackModal
                 isVisible={modalVisible}
